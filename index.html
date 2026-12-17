@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mole Tap</title>
+  <meta name="description" content="A 30-second reflex game: tap the moles as they pop up, but leave the bombs alone.">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    #field { display: grid; grid-template-columns: repeat(3, 100px); gap: 14px; }
+    .hole { width: 100px; height: 100px; border-radius: 50%; padding: 0; font-size: 52px; background: #2b2118; border: 4px solid #3d2f22; }
+    .hole.pop { animation: pop .12s ease-out; }
+    .hole.hit { background: #2f4a3f; }
+    @keyframes pop { from { transform: scale(.7); } to { transform: scale(1); } }
+  </style>
+</head>
+<body>
+  <h1>Mole Tap</h1>
+  <p class="how">Tap moles as they pop up for points. Don't tap the bombs! Moles get faster as the clock runs down.</p>
+  <div class="hud">Score <b id="score">0</b> Time <b id="time">30</b> Best <b id="best">0</b></div>
+  <div id="field"></div>
+  <p class="msg" id="msg">Press Start.</p>
+  <button class="primary" id="start">Start</button>
+  <script src="game.js"></script>
+</body>
+</html>
